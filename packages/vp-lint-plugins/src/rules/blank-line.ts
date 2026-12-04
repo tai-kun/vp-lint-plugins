@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { ESTree, Variable } from "vite-plus/lint/plugins";
+import type { Rule, ESTree, Variable } from "vite-plus/lint/plugins";
 
 import {
   isComment,
@@ -20,7 +20,7 @@ type ControlStatement =
   | ESTree.TryStatement
   | ESTree.WhileStatement;
 
-const CONTROL_STATEMENT_TYPES: ReadonlySet<ControlStatement["type"]> = new Set([
+const CONTROL_STATEMENT_TYPES: ReadonlySet<string> = new Set([
   "DoWhileStatement",
   "ForInStatement",
   "ForOfStatement",
@@ -95,14 +95,8 @@ const DEFAULT_OPTIONS: BlankLineOptions = {
   afterVariableDeclaration: true,
 };
 
-function isObject(value: unknown): value is Record<string, unknown> {
+function isObject(value: unknown): value is object {
   return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function getFlag(option: Record<string, unknown>, key: keyof BlankLineOptions): boolean {
-  const value = option[key];
-
-  return value === undefined ? DEFAULT_OPTIONS[key] : value === true;
 }
 
 function getOptions(options: readonly unknown[]): BlankLineOptions {
@@ -112,19 +106,45 @@ function getOptions(options: readonly unknown[]): BlankLineOptions {
     return { ...DEFAULT_OPTIONS };
   }
 
-  return {
-    beforeReturn: getFlag(option, "beforeReturn"),
-    afterDeclaration: getFlag(option, "afterDeclaration"),
-    afterControlBlock: getFlag(option, "afterControlBlock"),
-    betweenSwitchCases: getFlag(option, "betweenSwitchCases"),
-    betweenTypeMembers: getFlag(option, "betweenTypeMembers"),
-    betweenClassMembers: getFlag(option, "betweenClassMembers"),
-    afterVariableDeclaration: getFlag(option, "afterVariableDeclaration"),
-  };
+  const resolved: BlankLineOptions = { ...DEFAULT_OPTIONS };
+
+  for (const [entryKey, value] of Object.entries(option)) {
+    if (value === undefined) {
+      continue;
+    }
+
+    switch (entryKey) {
+      case "beforeReturn":
+        resolved.beforeReturn = value === true;
+        break;
+      case "afterDeclaration":
+        resolved.afterDeclaration = value === true;
+        break;
+      case "afterControlBlock":
+        resolved.afterControlBlock = value === true;
+        break;
+      case "betweenSwitchCases":
+        resolved.betweenSwitchCases = value === true;
+        break;
+      case "betweenTypeMembers":
+        resolved.betweenTypeMembers = value === true;
+        break;
+      case "betweenClassMembers":
+        resolved.betweenClassMembers = value === true;
+        break;
+      case "afterVariableDeclaration":
+        resolved.afterVariableDeclaration = value === true;
+        break;
+      default:
+        break;
+    }
+  }
+
+  return resolved;
 }
 
 function isControlStatement(node: ESTree.Node): node is ControlStatement {
-  return CONTROL_STATEMENT_TYPES.has(node.type as ControlStatement["type"]);
+  return CONTROL_STATEMENT_TYPES.has(node.type);
 }
 
 function getDeclaration(node: ESTree.Node): ESTree.Node | null {
@@ -248,7 +268,7 @@ function getMemberStart(member: ESTree.ClassElement): ESTree.ClassElement | ESTr
  * 文の境界ごとに該当する項目を 1 つだけ判定するため、複数の診断が同じ箇所で矛盾しません。
  * 行コメントや通常のブロックコメントを挟む場合、前後の空行は任意とします。
  */
-const blankLine = defineRule({
+const blankLine: Rule = defineRule({
   meta: {
     docs: {
       description:

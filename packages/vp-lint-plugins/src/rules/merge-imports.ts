@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { ESTree, Comment, SourceCode } from "vite-plus/lint/plugins";
+import type { Rule, ESTree, Comment, SourceCode } from "vite-plus/lint/plugins";
 
 import { hasCommentPosition } from "./_comment-utils.js";
 
@@ -87,9 +87,16 @@ function buildNamedClause(
   const firstNamed = multiline.specifiers.find(
     (specifier): specifier is ESTree.ImportSpecifier => specifier.type === "ImportSpecifier",
   );
-  const lastNamed = multiline.specifiers.findLast(
-    (specifier): specifier is ESTree.ImportSpecifier => specifier.type === "ImportSpecifier",
-  );
+  let lastNamed: ESTree.ImportSpecifier | undefined;
+
+  for (let index = multiline.specifiers.length - 1; index >= 0; index -= 1) {
+    const specifier = multiline.specifiers[index];
+
+    if (specifier !== undefined && specifier.type === "ImportSpecifier") {
+      lastNamed = specifier;
+      break;
+    }
+  }
   const firstDeclaration = declarations[0];
 
   if (firstNamed === undefined || lastNamed === undefined || firstDeclaration === undefined) {
@@ -230,7 +237,7 @@ function buildReplacement(
  *
  * 別名の default import、namespace import、副作用だけの import、属性が異なる import は安全にまとめられないため対象外にします。コメントが specifier の外側にある場合も、コメントを失わないように対象外にします。
  */
-const mergeImports = defineRule({
+const mergeImports: Rule = defineRule({
   meta: {
     docs: {
       description: "Merge consecutive import declarations that import from the same module.",

@@ -2,12 +2,12 @@
   "extends": ["@tsconfig/node24", "@tsconfig/strictest"],
   "include": ["./global.d.ts", "../tests/**/*"],
   "compilerOptions": {
-    "types": ["node", "vite/client"],
-    "lib": ["ESNext"],
+    "types": ["node", "vite-plus/client"],
+    "lib": ["ES2023"],
     "noEmit": true,
     "target": "es2020",
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "erasableSyntaxOnly": true
   }
 }

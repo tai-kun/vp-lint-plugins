@@ -1,0 +1,8 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./.config/tsconfig.json" },
+    { "path": "./packages/vp-lint-plugins" },
+    { "path": "./website" }
+  ]
+}

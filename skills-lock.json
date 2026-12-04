@@ -15,19 +15,19 @@
       "computedHash": "1ab8443641e416dfc092a14a300a0afac3d9c47de2ecb4187c29b2c664420bc7",
       "commit": "ba51fdcc469d6cb51b29c874c67ed612e4162449"
     },
-    "jsdoc": {
-      "source": "tai-kun/agent-skills",
-      "sourceType": "github",
-      "skillPath": "skills/jsdoc/SKILL.md",
-      "computedHash": "1b4b0585a186ea5c2f83ec55a1b458101015ad3e1565cdd2edbe9355c3c7476d",
-      "commit": "ba51fdcc469d6cb51b29c874c67ed612e4162449"
-    },
     "pc-safety-guard": {
       "source": "tai-kun/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/pc-safety-guard/SKILL.md",
       "computedHash": "4c652df7de2080df87e84c1a39c1ad79c792879abe3928199b3bb78f6e12e3b2",
       "commit": "ba51fdcc469d6cb51b29c874c67ed612e4162449"
+    },
+    "security-audit": {
+      "source": "cloudflare/security-audit-skill",
+      "sourceType": "github",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "computedHash": "8513eb3b2c39b8d05ef4f47b32ef4d18280b93a5efb91d8df6272f7435034af5",
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
     },
     "test-audit": {
       "source": "tai-kun/agent-skills",

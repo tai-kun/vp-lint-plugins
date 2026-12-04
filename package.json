@@ -11,13 +11,19 @@
     "prepare": "vp config"
   },
   "devDependencies": {
-    "@vitest/browser-playwright": "catalog:",
+    "@arethetypeswrong/cli": "0.18.5",
+    "@cloudflare/oxlint-config": "0.2.0",
+    "@tsconfig/node24": "24.0.6",
+    "@tsconfig/strictest": "2.0.9",
+    "@types/node": "24.19.4",
     "npm-check-updates": "23.1.1",
-    "playwright": "*",
-    "skills": "1.9.0",
+    "playwright": "catalog:",
+    "publint": "0.3.25",
+    "skills": "1.9.1",
     "typescript": "7.0.2",
-    "vite-plus": "catalog:",
-    "vitest": "catalog:"
+    "vite-plus": "catalog:"
   },
-  "packageManager": "pnpm@11.28.13"
+  "engines": {
+    "node": "^22.23.5 || ^24.22.3 || ^26.13.1 || >=27.0.0"
+  }
 }

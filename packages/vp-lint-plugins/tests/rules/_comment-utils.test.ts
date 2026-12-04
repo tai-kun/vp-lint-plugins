@@ -8,6 +8,7 @@ import { hasCommentPosition } from "../../src/rules/_comment-utils.js";
  * 実行時には null の位置情報を保持する場合があるため、値の型は問いません。
  */
 function createComment(range: unknown, loc: unknown): Comment {
+  // oxlint-disable-next-line quality/no-chained-type-assertions, typescript/no-unsafe-type-assertion -- 位置情報欠損テスト用の最小モックを作成します。
   return {
     loc,
     type: "Block",
@@ -35,6 +36,7 @@ describe("_comment-utils", () => {
 
     test("null を無効として扱う", ({ expect }) => {
       // 実行と検証します。
+      // oxlint-disable-next-line quality/no-chained-type-assertions, typescript/no-unsafe-type-assertion -- null 入力の防御ガードを検証します。
       expect(hasCommentPosition(null as unknown as Comment)).toBe(false);
     });
 

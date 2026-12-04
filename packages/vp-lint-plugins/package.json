@@ -1,11 +1,11 @@
 {
   "name": "@tai-kun/vp-lint-plugins",
   "version": "0.0.12",
-  "description": "",
+  "description": "Custom Oxlint plugins for Vite+.",
   "homepage": "https://tai-kun.github.io/vp-lint-plugins/",
   "license": "MIT",
   "repository": {
-    "url": "https://github.com/tai-kun/vp-lint-plugins",
+    "url": "git+https://github.com/tai-kun/vp-lint-plugins.git",
     "directory": "packages/vp-lint-plugins"
   },
   "files": [
@@ -19,24 +19,22 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "types": "./dist/src/index.d.ts",
-      "default": "./dist/src/index.js"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     }
   },
   "scripts": {
-    "build": "tsc --project ./.config/tsconfig.build.json"
+    "build": "vp -C .config pack"
   },
   "devDependencies": {
-    "@tsconfig/node24": "24.0.6",
-    "@tsconfig/strictest": "2.0.9",
-    "@types/node": "24.19.2",
     "@vitest/coverage-v8": "catalog:",
-    "vite": "catalog:",
-    "vite-plus": "catalog:",
-    "vitest": "catalog:"
+    "vite-plus": "catalog:"
   },
   "peerDependencies": {
     "vite-plus": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
   },
   "readme": "README.md"
 }

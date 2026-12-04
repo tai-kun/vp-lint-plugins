@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { ESTree } from "vite-plus/lint/plugins";
+import type { Rule, ESTree } from "vite-plus/lint/plugins";
 
 /** 括弧で包まれた式を剥がして中身を返します。 */
 function unwrapParenthesized(node: ESTree.Expression): ESTree.Expression {
@@ -69,7 +69,7 @@ function isAlreadyAwaited(node: ESTree.CallExpression): boolean {
  * 成功の検証には `await expect(...).resolves` を、失敗の検証には `await expect(...).rejects` を使ってください。
  * 自動修正では `.resolves` を付けて書き換えるため、拒否の検証が必要な場合は手で `.rejects` に直してください。
  */
-const noAwaitInExpect = defineRule({
+const noAwaitInExpect: Rule = defineRule({
   meta: {
     docs: {
       description:

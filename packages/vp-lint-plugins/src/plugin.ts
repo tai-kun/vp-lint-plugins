@@ -1,4 +1,5 @@
 import { definePlugin } from "vite-plus/lint/plugins";
+import type { Plugin } from "vite-plus/lint/plugins";
 
 import blankLine from "./rules/blank-line.js";
 import catchParamName from "./rules/catch-param-name.js";
@@ -21,7 +22,7 @@ import sortTypeMembers from "./rules/sort-type-members.js";
 import spacedComment from "./rules/spaced-comment.js";
 import typeLiteralPropertiesNewline from "./rules/type-literal-properties-newline.js";
 
-export default definePlugin({
+const plugin: Plugin = definePlugin({
   meta: { name: "tai-kun" },
   rules: {
     "blank-line": blankLine,
@@ -46,3 +47,5 @@ export default definePlugin({
     "type-literal-properties-newline": typeLiteralPropertiesNewline,
   },
 });
+
+export default plugin;

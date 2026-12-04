@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { ESTree, SourceCode } from "vite-plus/lint/plugins";
+import type { Rule, ESTree, SourceCode } from "vite-plus/lint/plugins";
 
 import { hasCommentPosition } from "./_comment-utils.js";
 import { compareNames } from "./_object-sort-utils.js";
@@ -75,7 +75,7 @@ function hasCommentBetweenAttributes(
  * JSX の props を「一般 → on* → aria-* → data-*」のグループ順に並べます。
  * 各グループ内ではプロパティー名の長さが短い順、同じ長さなら名前順です。
  */
-const sortJsxProps = defineRule({
+const sortJsxProps: Rule = defineRule({
   meta: {
     docs: {
       description:

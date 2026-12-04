@@ -1,4 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
+import type { Rule } from "vite-plus/lint/plugins";
 
 import { getSortPlan } from "./_object-sort-utils.js";
 
@@ -8,7 +9,7 @@ import { getSortPlan } from "./_object-sort-utils.js";
  * 空行で区切られたグループは意図的なまとまりとみなし、グループ内だけで並べ替えます。
  * プロパティー直上のコメントはプロパティーと一緒に移動し、空行を挟んだコメントはグループ見出しとして残します。
  */
-const sortObjectProperties = defineRule({
+const sortObjectProperties: Rule = defineRule({
   meta: {
     docs: {
       description:

@@ -31,6 +31,56 @@ class A {
   f(a: string | number): void {}
 }
     `,
+    `
+class A {
+  a = 1;
+
+  f(): void {}
+}
+    `,
+    `
+class A {
+  [sym](a: string): void;
+
+  [sym](a: string): void {}
+}
+    `,
+    `
+declare class A {
+  f(a: string): void;
+
+  g(a: string): void;
+}
+    `,
+    `
+declare function f(a: string): void;
+    `,
+    `
+declare function f(a: string): void;
+
+const x = 1;
+    `,
+    `
+declare function f(a: string): void;
+
+declare function g(a: string): void;
+    `,
+    `
+export const x = 1;
+    `,
+    `
+export declare function f(a: string): void;
+    `,
+    `
+export declare function f(a: string): void;
+
+export const x = 1;
+    `,
+    `
+export declare function f(a: string): void;
+
+export declare function g(a: string): void;
+    `,
   ],
   invalid: [
     {
@@ -74,6 +124,22 @@ class A {
   f(a: string): void;
   f(a: number): void;
   f(a: string | number): void {}
+}
+      `,
+    },
+    {
+      code: `
+class A {
+  "foo"(a: string): void;
+
+  "foo"(a: string): void {}
+}
+      `,
+      errors: [{ messageId: "adjacent" }],
+      output: `
+class A {
+  "foo"(a: string): void;
+  "foo"(a: string): void {}
 }
       `,
     },
