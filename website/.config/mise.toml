@@ -1,15 +1,20 @@
 [tasks.test]
+description = "ドキュメントの検証を実行します。"
 run = { task = "test:check" }
 env = { CI = 1 }
 
 [tasks."test:check"]
-run = "npx vp check"
+description = "ドキュメントの静的検証を実行します。"
+run = "pnpm exec vp check"
 
 [tasks.check]
-run = "npx vp check --fix"
+description = "ドキュメントのフォーマット・lint を修復します。"
+run = "pnpm exec vp check --fix"
 
 [tasks.dev]
-run = "npx blume dev"
+description = "ドキュメントの開発サーバーを起動します。"
+run = "pnpm exec blume dev"
 
 [tasks.update]
-run = ["npx npm-check-updates --target minor -u --cooldown 7"]
+description = "個別の更新処理はありません。依存関係の更新はルートで実行します。"
+run = "echo '個別の更新処理はありません。依存関係の更新はリポジトリールートで mise update を実行してください。'"

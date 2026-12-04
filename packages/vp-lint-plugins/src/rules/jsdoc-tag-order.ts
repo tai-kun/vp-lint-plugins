@@ -1,25 +1,26 @@
 import { defineRule } from "vite-plus/lint/plugins";
+import type { Rule } from "vite-plus/lint/plugins";
 
 import { hasCommentPosition } from "./_comment-utils.js";
 import { getJSDocLines, hasExampleOrFence } from "./_jsdoc-utils.js";
 
-const TAG_ORDER: Record<string, number> = {
-  see: 70,
-  beta: 65,
-  note: 50,
-  param: 10,
-  throws: 40,
-  default: 20,
-  returns: 30,
-  internal: 65,
-  template: 5,
-  typeParam: 5,
-  deprecated: 60,
-};
+const TAG_ORDER = new Map<string, number>([
+  ["see", 70],
+  ["beta", 65],
+  ["note", 50],
+  ["param", 10],
+  ["throws", 40],
+  ["default", 20],
+  ["returns", 30],
+  ["internal", 65],
+  ["template", 5],
+  ["typeParam", 5],
+  ["deprecated", 60],
+]);
 const UNKNOWN_TAG_ORDER = 100;
 
 /** JSDoc のタグの順序を統一します。 */
-const jsdocTagOrder = defineRule({
+const jsdocTagOrder: Rule = defineRule({
   meta: {
     docs: {
       description: "Enforce a consistent order of JSDoc tags.",
@@ -57,7 +58,7 @@ const jsdocTagOrder = defineRule({
               continue;
             }
 
-            const order = TAG_ORDER[line.tagName] ?? UNKNOWN_TAG_ORDER;
+            const order = TAG_ORDER.get(line.tagName) ?? UNKNOWN_TAG_ORDER;
 
             if (previousOrder !== null && order < previousOrder) {
               context.report({

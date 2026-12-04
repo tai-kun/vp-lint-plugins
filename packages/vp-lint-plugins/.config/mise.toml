@@ -1,19 +1,25 @@
 [tasks.test]
-run = [{ task = "test:server" }, { task = "test:check" }]
+description = "Node.js のテストを実行します。"
+run = [{ task = "test:node" }, { task = "test:check" }]
 env = { CI = 1 }
 
-[tasks."test:server"]
-run = "npx vp test --config ./.config/vite.config.ts"
+[tasks."test:node"]
+description = "Node.js 向けテストを実行します。"
+run = "pnpm exec vp test --config ./.config/vite.node.config.ts"
 
 [tasks."test:coverage"]
-run = "npx vp test run --coverage --config ./.config/vite.config.ts"
+description = "カバレッジを取得します。"
+run = "pnpm exec vp test run --coverage --config ./.config/vite.node.config.ts"
 env = { CI = 1 }
 
 [tasks."test:check"]
-run = "npx vp check"
+description = "パッケージの静的検証を実行します。"
+run = "pnpm exec vp check"
 
 [tasks.check]
-run = "npx vp check --fix"
+description = "フォーマット・lint・型チェックを修復します。"
+run = "pnpm exec vp check --fix"
 
 [tasks.update]
-run = ["npx npm-check-updates --target minor -u --cooldown 7"]
+description = "個別の更新処理はありません。依存関係の更新はルートで実行します。"
+run = []

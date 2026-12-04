@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { ESTree, Context, SourceCode } from "vite-plus/lint/plugins";
+import type { Rule, ESTree, Context, SourceCode } from "vite-plus/lint/plugins";
 
 import { getNextStatement, getRemoveBlankLineFix } from "./_blank-line-utils.js";
 import { hasCommentPosition } from "./_comment-utils.js";
@@ -76,7 +76,7 @@ function reportIfSeparated(
 }
 
 /** オーバーロード署名と実装の間に空行を入れないようにします。 */
-const overloadSignaturesAdjacent = defineRule({
+const overloadSignaturesAdjacent: Rule = defineRule({
   meta: {
     docs: {
       description: "Require overload signatures and their implementation to be adjacent.",

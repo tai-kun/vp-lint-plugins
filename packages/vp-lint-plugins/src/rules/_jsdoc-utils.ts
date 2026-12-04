@@ -150,9 +150,17 @@ function getNodeStart(node: ESTree.Node): number {
 /** ノードに付いている JSDoc コメントを返します。 */
 function getNodeJSDoc(node: ESTree.Node, sourceCode: SourceCode): Comment | null {
   const start = getNodeStart(node);
-  const comment = sourceCode
-    .getAllComments()
-    .findLast((candidate) => hasCommentPosition(candidate) && candidate.range[1] <= start);
+  const allComments = sourceCode.getAllComments();
+  let comment: Comment | undefined;
+
+  for (let index = allComments.length - 1; index >= 0; index -= 1) {
+    const candidate = allComments[index];
+
+    if (candidate !== undefined && hasCommentPosition(candidate) && candidate.range[1] <= start) {
+      comment = candidate;
+      break;
+    }
+  }
 
   if (comment === null || comment === undefined || comment.type !== "Block") {
     return null;

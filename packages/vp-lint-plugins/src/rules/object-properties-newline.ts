@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { ESTree } from "vite-plus/lint/plugins";
+import type { Rule, ESTree } from "vite-plus/lint/plugins";
 
 import { getSortPlan } from "./_object-sort-utils.js";
 
@@ -64,7 +64,7 @@ function needsMultiline(node: MultilineTarget): boolean {
  * `objectWrap: "preserve"` と組み合わせることで、後続の Oxfmt がプロパティーごとの改行とインデントを整えます。
  * JSON (`JSONObjectExpression`) も同じ fix で複数行化します。
  */
-const objectPropertiesNewline = defineRule({
+const objectPropertiesNewline: Rule = defineRule({
   meta: {
     docs: {
       description: "Enforce multiline objects when they have two or more properties.",
@@ -98,6 +98,7 @@ const objectPropertiesNewline = defineRule({
         });
       },
       JSONObjectExpression(node): void {
+        // oxlint-disable-next-line quality/no-chained-type-assertions, typescript/no-unsafe-type-assertion -- JSONObjectExpression は VisitorObject の既定型に含まれないため対象形状として扱います。
         const target = node as unknown as MultilineTarget;
 
         if (!needsMultiline(target)) {
@@ -109,7 +110,7 @@ const objectPropertiesNewline = defineRule({
             // JSON も `objectWrap: "preserve"` で整形されるため、JS と同じく `{` の直後に改行を 1 つ挿入するだけで十分です。
             return fixer.insertTextAfterRange([target.range[0], target.range[0] + 1], "\n");
           },
-          // `JSONObjectExpression` は `VisitorObject` の既定の型に含まれないため、報告時は `node` をそのまま渡します。
+          // oxlint-disable-next-line quality/no-chained-type-assertions, typescript/no-unsafe-type-assertion -- JSONObjectExpression は VisitorObject の既定型に含まれないため、報告時は node をそのまま渡します。
           node: node as unknown as ESTree.ObjectExpression,
           messageId: "multiline",
         });

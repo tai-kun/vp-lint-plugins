@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { ESTree, Variable } from "vite-plus/lint/plugins";
+import type { Rule, ESTree, Variable } from "vite-plus/lint/plugins";
 
 const REACT_MODULE = "react";
 const HOOK_NAME = "useEffect";
@@ -81,7 +81,7 @@ function reportNamespaceUse(variable: Variable, report: (node: ESTree.Node) => v
  * 別名 import と計算プロパティーも対象です。
  * `react` 以外のモジュールから import した同名の関数や、ローカル変数で上書きされた `useEffect` は対象外です。
  */
-const noUseEffect = defineRule({
+const noUseEffect: Rule = defineRule({
   meta: {
     docs: {
       description: "Disallow React's `useEffect`.",

@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { ESTree, Context, SourceCode } from "vite-plus/lint/plugins";
+import type { Rule, ESTree, Context, SourceCode } from "vite-plus/lint/plugins";
 
 import { getNodeJSDoc, getParamName, getJSDocLines, hasExampleOrFence } from "./_jsdoc-utils.js";
 
@@ -92,7 +92,7 @@ function checkFunction(
 }
 
 /** `@param` タグが関数の引数の順序に従っていることを要求します。 */
-const jsdocParamOrder = defineRule({
+const jsdocParamOrder: Rule = defineRule({
   meta: {
     docs: {
       description: "Require @param tags to follow the order of function parameters.",

@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { Fix, Comment } from "vite-plus/lint/plugins";
+import type { Fix, Rule, Comment } from "vite-plus/lint/plugins";
 
 import { hasCommentPosition } from "./_comment-utils.js";
 
@@ -26,7 +26,7 @@ function isExemptBlockComment(raw: string): boolean {
 }
 
 /** コメントの開始記号の直後と終了記号の直前に空白を要求します。 */
-const spacedComment = defineRule({
+const spacedComment: Rule = defineRule({
   meta: {
     docs: {
       description: "Require whitespace after the comment marker and before the closing marker.",

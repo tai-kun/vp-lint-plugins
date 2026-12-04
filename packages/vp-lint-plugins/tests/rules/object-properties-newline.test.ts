@@ -62,6 +62,21 @@ interface JsonReport {
   messageId: string;
 }
 
+interface JsonMockFix {
+  range: readonly [number, number];
+  text: string;
+}
+
+interface JsonMockNode {
+  loc: { start: { line: number } };
+  properties: { loc: { start: { line: number } } }[];
+  range: readonly [number, number];
+}
+
+interface JsonVisitorResult {
+  reports: JsonReport[];
+}
+
 /**
  * `JSONObjectExpression` 訪問を直接検証するための最小モックノードです。
  * RuleTester は JSON をパースできないため、ルールの `create` が返すビジターを直接呼び出します。
@@ -70,7 +85,7 @@ function createJsonNode(
   propertyLines: readonly number[],
   nodeLine: number,
   rangeStart: number,
-): unknown {
+): JsonMockNode {
   return {
     loc: { start: { line: nodeLine } },
     range: [rangeStart, rangeStart + 1],
@@ -82,19 +97,14 @@ function createJsonNode(
  * 報告内容と fix 結果を取得するために使用します。
  * 実際の `Fixer` の代わりに範囲とテキストを記録します。
  */
-function runJsonVisitor(node: unknown): { reports: JsonReport[] } {
+function runJsonVisitor(node: JsonMockNode): JsonVisitorResult {
   const reports: JsonReport[] = [];
+  // oxlint-disable-next-line quality/no-chained-type-assertions, typescript/no-unsafe-type-assertion -- JSON ビジター単体検証用の最小 Context モックを作成します。
   const context = {
     report(descriptor: {
       fix: (fixer: {
-        insertTextAfterRange: (
-          range: readonly [number, number],
-          text: string,
-        ) => {
-          text: string;
-          range: readonly [number, number];
-        };
-      }) => unknown;
+        insertTextAfterRange: (range: readonly [number, number], text: string) => JsonMockFix;
+      }) => JsonMockFix;
       messageId: string;
     }): void {
       const fix = descriptor.fix({
@@ -102,10 +112,7 @@ function runJsonVisitor(node: unknown): { reports: JsonReport[] } {
           text,
           range,
         }),
-      }) as {
-        text: string;
-        range: readonly [number, number];
-      };
+      });
       reports.push({
         fixText: fix.text,
         fixRange: fix.range,
@@ -127,6 +134,7 @@ function runJsonVisitor(node: unknown): { reports: JsonReport[] } {
     throw new Error("Rule must handle JSONObjectExpression.");
   }
 
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- JSONObjectExpression ハンドラーへ JSON モックノードを渡します。
   handler(node as never);
 
   return { reports };
@@ -166,7 +174,13 @@ describe("object-properties-newline JSON", () => {
     // 検証。
     expect(reports.length).toBe(1);
 
-    const first = reports[0] as JsonReport;
+    const first = reports[0];
+    expect(first).toBeDefined();
+
+    if (first === undefined) {
+      return;
+    }
+
     expect(first.messageId).toBe("multiline");
     expect(first.fixText).toBe("\n");
     expect(first.fixRange).toStrictEqual([0, 1]);

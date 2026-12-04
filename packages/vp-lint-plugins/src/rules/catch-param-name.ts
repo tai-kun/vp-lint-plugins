@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { Fix, ESTree } from "vite-plus/lint/plugins";
+import type { Fix, Rule, ESTree } from "vite-plus/lint/plugins";
 
 /** 禁止する catch 引数名（小文字で比較します）。 */
 const BANNED_NAMES: ReadonlySet<string> = new Set(["e", "err", "error", "reason"]);
@@ -14,7 +14,7 @@ function isBannedName(name: string): boolean {
  *
  * `error` は `Error` オブジェクトと紛らわしく、`reason` は拒否理由との区別が付きにくいため、例外であることを示す `ex`（推奨）や `exception` を使ってください。
  */
-const catchParamName = defineRule({
+const catchParamName: Rule = defineRule({
   meta: {
     docs: {
       description: "Disallow `e`, `err`, `error` and `reason` as catch clause parameter names.",

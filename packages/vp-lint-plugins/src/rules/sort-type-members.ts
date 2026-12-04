@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { Fix, ESTree, Comment, SourceCode } from "vite-plus/lint/plugins";
+import type { Fix, Rule, ESTree, Comment, SourceCode } from "vite-plus/lint/plugins";
 
 import { hasCommentPosition } from "./_comment-utils.js";
 import { compareNames } from "./_object-sort-utils.js";
@@ -256,7 +256,7 @@ function getSortEdits(units: readonly MemberUnit[]): SortEdit[] {
  *
  * `interface` は対象外です。
  */
-const sortTypeMembers = defineRule({
+const sortTypeMembers: Rule = defineRule({
   meta: {
     docs: {
       description: "Sort type literal members by name length and name.",

@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { Comment, Context } from "vite-plus/lint/plugins";
+import type { Rule, Comment, Context } from "vite-plus/lint/plugins";
 
 import type { CommentLine } from "./_comment-utils.js";
 import {
@@ -214,7 +214,7 @@ function checkLines(context: Context, infos: readonly (CommentLine | null)[]): v
  *
  * `、` `。` `（` `）` `「` `」` の前後は対象外にします。
  */
-const commentJapaneseSpacing = defineRule({
+const commentJapaneseSpacing: Rule = defineRule({
   meta: {
     docs: {
       description: "Require a half-width space between Japanese and half-width characters.",

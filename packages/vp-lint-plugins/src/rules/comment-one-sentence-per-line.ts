@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { Comment, Location, SourceCode } from "vite-plus/lint/plugins";
+import type { Rule, Comment, Location, SourceCode } from "vite-plus/lint/plugins";
 
 import type { CommentLine } from "./_comment-utils.js";
 import {
@@ -70,7 +70,16 @@ function getCollapsibleBlock(comment: Comment, sourceCode: SourceCode): Collapsi
   }
 
   const firstIndex = lines.findIndex((line) => line.content.trim() !== "");
-  const lastIndex = lines.findLastIndex((line) => line.content.trim() !== "");
+  let lastIndex = -1;
+
+  for (let index = lines.length - 1; index >= 0; index -= 1) {
+    const candidate = lines[index];
+
+    if (candidate !== undefined && candidate.content.trim() !== "") {
+      lastIndex = index;
+      break;
+    }
+  }
 
   if (firstIndex === -1) {
     return null;
@@ -132,7 +141,7 @@ function canContinue(current: string, next: CommentLine): boolean {
   return !isDirective(current) && !isCodeLike(current);
 }
 
-function isObject(value: unknown): value is Record<string, unknown> {
+function isObject(value: unknown): value is object {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -140,7 +149,10 @@ function getOptions(options: readonly unknown[]): CommentOptions {
   const option = options[0];
 
   return {
-    requireEndPunctuation: isObject(option) && option["requireEndPunctuation"] === true,
+    requireEndPunctuation:
+      isObject(option) &&
+      "requireEndPunctuation" in option &&
+      option.requireEndPunctuation === true,
   };
 }
 
@@ -236,7 +248,7 @@ function collectDiagnostics(
  * 複数行のコメントで、文の途中（「、」など）で改行している箇所を検出し、次の行と結合します。文末は「。」「．」「.」「!」「?」「:」「：」などを判定します。
  * JSDoc タグのない単純なブロックコメントは 1 行にまとめます。`requireEndPunctuation` を有効にすると、文末の句読点がない散文行も報告します。
  */
-const commentOneSentencePerLine = defineRule({
+const commentOneSentencePerLine: Rule = defineRule({
   meta: {
     docs: {
       description: "Enforce one sentence per comment line and collapse simple block comments.",

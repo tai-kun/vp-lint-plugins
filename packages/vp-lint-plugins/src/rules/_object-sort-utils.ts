@@ -364,7 +364,8 @@ function getSortPlan(
     }
 
     const groupsText = groups.map((group) => getEditText(sortGroup(group))).join(",\n\n");
-    const lastUnit = groups.flatMap((group) => sortGroup(group)).at(-1);
+    const sortedUnits = groups.flatMap((group) => sortGroup(group));
+    const lastUnit = sortedUnits.at(-1);
     const trailingComma = lastUnit?.property.type === "RestElement" ? "" : ",";
 
     return {

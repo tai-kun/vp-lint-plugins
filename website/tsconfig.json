@@ -1,14 +1,15 @@
 {
   "extends": ["@tsconfig/node24", "@tsconfig/strictest"],
-  "include": ["**/*"],
+  "include": ["blume.config.ts", "docs/**/*.ts", "docs/**/*.tsx"],
+  "exclude": [".blume", ".history", "dist", "node_modules"],
   "compilerOptions": {
     "types": ["node"],
-    "lib": ["DOM", "ESNext"],
+    "lib": ["DOM", "ES2020"],
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "target": "es2020",
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "erasableSyntaxOnly": true
   }
 }

@@ -12,9 +12,14 @@ export default defineConfig({
   title: PROJECT_NAME,
   description: `Documentation for ${PROJECT_NAME}`,
 
+  github: {
+    repo: GITHUB_REPO,
+    owner: GITHUB_OWNER,
+  },
+
   content: {
     sources: [
-      filesystem({ root: "content" }),
+      filesystem(),
       githubReleases({
         repo: GITHUB_REPO,
         owner: GITHUB_OWNER,
@@ -42,8 +47,6 @@ export default defineConfig({
   },
   navigation: {
     repo: `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}`,
-    // タブのラベルは必ず en を一番上にしてください。
-    // ドキュメント以外のページでは英語版の UI にフォールバックされるようにします。
     tabs: [
       {
         path: "/",

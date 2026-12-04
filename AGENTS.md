@@ -1,27 +1,25 @@
-<!--VITE PLUS START-->
+# 規約
 
-# Using Vite+, the Unified Toolchain for the Web
+## コメント
 
-This project is using Vite+, a unified toolchain built on top of Vite, Rolldown, Vitest, tsdown, Oxlint, Oxfmt, and Vite Task. Vite+ wraps runtime management, package management, and frontend tooling in a single global CLI called `vp`. Vite+ is distinct from Vite, and it invokes Vite through `vp dev` and `vp build`. Run `vp help` to print a list of commands and `vp <command> --help` for information about a specific command.
+### 基本方針
 
-Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.dev/guide/.
+コード内のコメントは**原則として残すべきではありません**。処理の内容（What）は、適切な変数名や関数名、関数の分割によってコード自体で表現してください。
+コメントの記述が許可されるのは、以下の **5 つの目的に該当する場合のみ** です。
 
-## Built-in Commands vs Scripts
+### 許可されるコメントの種類
 
-`vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot overwrite built-ins, so `vp dev` and `vp run dev` may do different things. Check `package.json` and `vite.config.ts` first, and run `vp run <name>` when the project defines a script or task with that name.
+| カテゴリー | 具体的な内容 | 記述例 |
+| :--- | :--- | :--- |
+| **1. 外部要因の挙動説明** | 変更不可能な外部ライブラリやプラットフォームの仕様に起因する、自明でない（直感的でない）挙動の補足 | `// Safariの描画バグ回避のため、100ms遅延させてスクロールを実行します。` |
+| **2. ツール制御（無視ルール）** | Linter、Formatter、TypeScript の警告・エラーを意図的に抑制する指示（理由の併記を推奨） | `// oxlint-disable-next-line no-console`<br>`// @ts-expect-error 外部ライブラリの型定義不備に対応します。` |
+| **3. 公開 API の仕様** | 外部から利用される関数・クラス・モジュール等の契約（引数・戻り値・例外など）を定義するドキュメントコメント | `/** ユーザー ID からプロフィール情報を取得します。 */` |
+| **4. 設計・背景のリンク** | コードだけでは表現しきれない制約や経緯を説明する Issue や RFC への参照リンク | `// 仕様上の制約の詳細は RFC-0012 を参照: https://example.com/rfc/0012` |
+| **5. テストの構造化** | テストコードにおける AAA（Arrange-Act-Assert）パターンの区切りを示すコメント | `// 準備`<br>`// 実行`<br>`// 検証` |
 
-## Tool Versions
+### 運用のポイント
 
-Run `vp toolchain` to show versions and relationships in the active Vite+
-release. Add a tool name to select part of the graph. For example, run
-`vp toolchain vite`. Use `--global` to ignore the local `vite-plus` package. Use
-`vp why <package>` to show the package-manager dependency graph.
-
-## Review Checklist
-
-- [ ] Run `vp install` after pulling remote changes and before getting started.
-- [ ] Run `vp check` and `vp test` to format, lint, type check and test changes.
-- [ ] Check if there are `vite.config.ts` tasks or `package.json` scripts necessary for validation, run via `vp run <script>`.
-- [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
-
-<!--VITE PLUS END-->
+- **「コードを見れば分かること（What）」は書かない**
+  - 処理の要約やステップごとの解説コメントは削除し、コードの可読性向上（リファクタリング）で解決します。
+- **「コードからは読み取れない理由（Why）」や「機械的な指示」に限定する**
+  - 上記 1〜4 は「なぜこの実装が必要なのか」という背景の共有やツールへの指示であり、5 はテストの視認性を保つための例外ルールです。

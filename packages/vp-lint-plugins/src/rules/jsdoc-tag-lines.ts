@@ -1,4 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
+import type { Rule } from "vite-plus/lint/plugins";
 
 import { hasCommentPosition } from "./_comment-utils.js";
 import type { JSDocLine } from "./_jsdoc-utils.js";
@@ -15,7 +16,7 @@ function getBlankPrefix(line: JSDocLine): string {
 }
 
 /** description とタグ、タググループの間の空行を揃えます。 */
-const jsdocTagLines = defineRule({
+const jsdocTagLines: Rule = defineRule({
   meta: {
     docs: {
       description: "Require consistent blank lines between JSDoc tag groups.",

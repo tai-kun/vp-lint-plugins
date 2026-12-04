@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { ESTree } from "vite-plus/lint/plugins";
+import type { Rule, ESTree } from "vite-plus/lint/plugins";
 
 type Accessibility = "public" | "protected" | "private";
 
@@ -88,7 +88,7 @@ function getMemberGroup(member: ESTree.ClassElement): MemberGroup | null {
 }
 
 /** クラスメンバーを「public static フィールド → protected static フィールド → private static フィールド → static ブロック → public インスタンスフィールド → protected インスタンスフィールド → private インスタンスフィールド → constructor → public static メソッド → protected static メソッド → private static メソッド → public インスタンスメソッド → protected インスタンスメソッド → private インスタンスメソッド」の順に要求します。`#` によるプライベートは private として扱います。 */
-const memberOrdering = defineRule({
+const memberOrdering: Rule = defineRule({
   meta: {
     docs: {
       description:

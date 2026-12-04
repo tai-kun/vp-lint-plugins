@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { ESTree } from "vite-plus/lint/plugins";
+import type { Rule, ESTree } from "vite-plus/lint/plugins";
 
 /**
  * `#` によるプライベート以外は `public` / `protected` / `private` を必須にします。
@@ -7,7 +7,7 @@ import type { ESTree } from "vite-plus/lint/plugins";
  * `constructor` を含むすべてのフィールド・メソッド・アクセサーが対象です。
  * `static` ブロックと index signature は対象外です。
  */
-const explicitMemberAccessibility = defineRule({
+const explicitMemberAccessibility: Rule = defineRule({
   meta: {
     docs: {
       description:

@@ -1,11 +1,12 @@
 import { defineRule } from "vite-plus/lint/plugins";
+import type { Rule } from "vite-plus/lint/plugins";
 
 /**
  * メンバーが 2 つ以上ある型リテラルを複数行にします。
  *
  * Oxfmt の `objectWrap` はオブジェクトリテラル用のため、型リテラルは `{` の直後の改行を目印に複数行を維持します。
  */
-const typeLiteralPropertiesNewline = defineRule({
+const typeLiteralPropertiesNewline: Rule = defineRule({
   meta: {
     docs: {
       description: "Enforce multiline type literals when they have two or more members.",

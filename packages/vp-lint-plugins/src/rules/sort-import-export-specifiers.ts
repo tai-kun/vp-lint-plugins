@@ -1,5 +1,5 @@
 import { defineRule } from "vite-plus/lint/plugins";
-import type { ESTree, SourceCode } from "vite-plus/lint/plugins";
+import type { Rule, ESTree, SourceCode } from "vite-plus/lint/plugins";
 
 import { hasCommentPosition } from "./_comment-utils.js";
 import { compareNames } from "./_object-sort-utils.js";
@@ -81,7 +81,7 @@ function buildReplacement(
  *
  * 「型 → 変数など → default」のグループ順で、各グループ内は名前の長さが短い順、同じ長さなら名前順です。
  */
-const sortImportExportSpecifiers = defineRule({
+const sortImportExportSpecifiers: Rule = defineRule({
   meta: {
     docs: {
       description:
